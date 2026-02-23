@@ -1,5 +1,6 @@
 import discord
 import random
+import asyncio
 from discord.ext import commands
 from config import TOKEN
 intents = discord.Intents.default()
@@ -30,5 +31,22 @@ async def roll(ctx, dice: str):
 
     result = ', '.join(str(random.randint(1, limit)) for r in range(rolls))
     await ctx.send(result)
+@bot.command()
+async def avatar(ctx, member: discord.Member = None):
+    member = member or ctx.author
+    await ctx.send(member.avatar.url)
 
+@bot.command()
+async def coin(ctx):
+    mesaj = await ctx.send("🪙 Yazı-Tura atılıyor...")
+
+    await asyncio.sleep(1)
+
+    sonuc = random.choice(["Yazı", "Tura"])
+
+    if sonuc == "Yazı":
+        await mesaj.edit(content="🪙 **YAZI!**")
+    else:
+        await mesaj.edit(content="🪙 **TURA!**")
+        
 bot.run(TOKEN)
